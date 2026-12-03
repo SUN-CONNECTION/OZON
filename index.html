@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OZON 日常运营工作台 · FBO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23252219'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='bold' text-anchor='middle' fill='%23F2CF4D' font-family='Arial'%3EOZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- 侧栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">OZ</div>
+      <div class="brand-text"><b>OZON 运营台</b><span>FBO · Workbench</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+
+  <!-- 主区 -->
+  <div class="main">
+    <header class="topbar">
+      <div class="page-title" id="pageTitle">📊 运营总览</div>
+      <div class="spacer"></div>
+      <div class="year-tabs" id="yearTabs"></div>
+      <div class="shop-switch">
+        <button class="shop-btn" id="shopBtn">
+          <span class="dot"></span><span id="shopBtnLabel">—</span><span class="caret">▼</span>
+        </button>
+        <div class="shop-menu" id="shopMenu"></div>
+      </div>
+    </header>
+
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<!-- 模态框 -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="close" id="modalClose">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot"><button class="btn" id="modalCancel">取消</button><button class="btn primary" id="modalOk">确定</button></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- 本地 vendor 库（UMD 全局版，双击即可运行，无需服务器） -->
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/pako.min.js"></script>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/lunar.js"></script>
+<!-- 应用脚本 -->
+<script src="js/store.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/app.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    try {
+      window.App.init();
+    } catch (e) {
+      document.getElementById('content').innerHTML =
+        '<div class="empty-state" style="color:#9E3626"><div class="big">⚠️</div><b>初始化失败</b>' + e.message + '</div>';
+      console.error(e);
+    }
+  });
+</script>
+</body>
+</html>
